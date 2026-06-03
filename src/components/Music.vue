@@ -9,14 +9,14 @@ interface Song {
   cover: string;
 }
 
-// 2. 模拟播放列表
+// 模拟播放列表
 const playlist: Song[] = [
   { id: 1, title: "午后咖啡", artist: "路人甲", cover: "https://picsum.photos/200?random=1" },
   { id: 2, title: "深夜电台", artist: "某艺人", cover: "https://picsum.photos/200?random=2" },
   { id: 3, title: "城市霓虹", artist: "乐队组合", cover: "https://picsum.photos/200?random=3" },
 ];
 
-// 3. 状态管理
+// 状态管理
 const currentIndex = ref(0);   // 当前播放第几首
 const isPlaying = ref(false);  // 是否正在播放
 
@@ -28,69 +28,95 @@ const togglePlay = () => {
   isPlaying.value = !isPlaying.value;
 };
 
+// 下一首歌曲
 const nextSong = () => {
   currentIndex.value = (currentIndex.value + 1) % playlist.length;
   isPlaying.value = true; // 切换时自动开始播放
 };
 
+// 上一首歌曲
 const prevSong = () => {
-  // 处理索引为 0 时跳转到最后一首
   currentIndex.value = (currentIndex.value - 1 + playlist.length) % playlist.length;
   isPlaying.value = true;
 };
 </script>
 
 <template>
-  <div class="flex flex-col items-center justify-center p-6 bg-white rounded-2rem shadow-2xl w-80">
-    
-    <div class="relative group">
-      <img 
-        :src="currentSong.cover" 
-        alt="cover"
-        class="w-64 h-64 rounded-2xl object-cover shadow-lg transition-transform duration-500 group-hover:scale-105"
-        :class="{ 'animate-pulse': isPlaying }"
-      />
-      <div v-if="isPlaying" class="absolute bottom-2 right-2 flex gap-1 items-end h-4">
-        <div class="w-1 bg-green-400 animate-bounce_1s_infinite"></div>
-        <div class="w-1 bg-green-400 animate-bounce_1.2s_infinite"></div>
-        <div class="w-1 bg-green-400 animate-bounce_0.8s_infinite"></div>
+  <div
+    class="w-full h-full flex flex-col bg-white rounded-3xl shadow-2xl p-4 overflow-hidden"
+  >
+    <!-- 封面 -->
+    <div
+      class="flex-1 flex items-center justify-center min-h-0"
+    >
+      <div class="relative h-full aspect-square max-h-full group">
+        <img
+          :src="currentSong.cover"
+          :alt="currentSong.title"
+          class="w-full h-full object-cover rounded-2xl shadow-lg transition-transform duration-500 group-hover:scale-105"
+          :class="{ 'animate-pulse': isPlaying }"
+        />
+
+        <div
+          v-if="isPlaying"
+          class="absolute bottom-2 right-2 flex gap-1 items-end h-4"
+        >
+          <div class="w-1 h-2 bg-green-400 animate-bounce"></div>
+          <div class="w-1 h-4 bg-green-400 animate-bounce"></div>
+          <div class="w-1 h-3 bg-green-400 animate-bounce"></div>
+        </div>
       </div>
     </div>
 
-    <div class="mt-6 text-center">
-      <h2 class="text-xl font-bold text-gray-800 truncate w-64">{{ currentSong.title }}</h2>
-      <p class="text-gray-500 mt-1">{{ currentSong.artist }}</p>
-    </div>
-
-    <div class="flex items-center justify-between w-full mt-8 px-4">
-      
-      <button @click="prevSong" class="p-2 hover:bg-gray-100 rounded-full transition-colors">
-        <svg xmlns="http://www.w3.org/2000/svg" class="w-8 h-8 fill-gray-700" viewBox="0 0 24 24"><path d="M6 6h2v12H6zm3.5 6 8.5 6V6z"/></svg>
-      </button>
-
-      <button 
-        @click="togglePlay"
-        class="w-16 h-16 flex items-center justify-center bg-gray-900 rounded-full hover:scale-110 transition-transform shadow-lg"
+    <!-- 歌曲信息 -->
+    <div class="shrink-0 mt-3 text-center">
+      <h2
+        class="font-bold text-gray-800 truncate text-base"
       >
-        <div v-if="!isPlaying" class="ml-1">
-          <svg xmlns="http://www.w3.org/2000/svg" class="w-8 h-8 fill-white" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
-        </div>
-        <div v-else>
-          <svg xmlns="http://www.w3.org/2000/svg" class="w-8 h-8 fill-white" viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
-        </div>
-      </button>
+        {{ currentSong.title }}
+      </h2>
 
-      <button @click="nextSong" class="p-2 hover:bg-gray-100 rounded-full transition-colors">
-        <svg xmlns="http://www.w3.org/2000/svg" class="w-8 h-8 fill-gray-700" viewBox="0 0 24 24"><path d="m6 18 8.5-6L6 6v12zM16 6v12h2V6h-2z"/></svg>
-      </button>
-
+      <p class="text-gray-500 text-sm mt-1">
+        {{ currentSong.artist }}
+      </p>
     </div>
 
-    <div class="w-full mt-8 bg-gray-200 h-1.5 rounded-full overflow-hidden">
-      <div 
+    <!-- 控制按钮 -->
+    <div
+      class="shrink-0 flex items-center justify-between mt-4 px-2"
+    >
+      <button
+        @click="prevSong"
+        class="p-2 hover:bg-gray-100 rounded-full"
+      >
+        ◀
+      </button>
+
+      <button
+        @click="togglePlay"
+        class="w-12 h-12 flex items-center justify-center bg-gray-900 text-white rounded-full"
+      >
+        {{ isPlaying ? '❚❚' : '▶' }}
+      </button>
+
+      <button
+        @click="nextSong"
+        class="p-2 hover:bg-gray-100 rounded-full"
+      >
+        ▶
+      </button>
+    </div>
+
+    <!-- 进度条 -->
+    <div
+      class="shrink-0 mt-4 bg-gray-200 h-1.5 rounded-full overflow-hidden"
+    >
+      <div
         class="bg-gray-800 h-full transition-all duration-1000"
-        :style="{ width: isPlaying ? '45%' : '20%' }"
-      ></div>
+        :style="{
+          width: isPlaying ? '45%' : '20%'
+        }"
+      />
     </div>
   </div>
 </template>
