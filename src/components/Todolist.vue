@@ -1,4 +1,7 @@
 <script setup name = "statusbar" lang="ts">
+import { useTaskStore } from '@/stores/taskStore'
+
+const taskStore = useTaskStore()
 
 </script>
 
@@ -118,7 +121,7 @@
             mt-1
           "
         >
-          重要但不紧急
+          重要但不紧急{{ taskStore.mediumPriorityCount }}
         </p>
       </div>
 
@@ -156,7 +159,7 @@
             mt-1
           "
         >
-          重要且紧急
+          重要且紧急{{ taskStore.highPriorityCount }}件
         </p>
       </div>
 
@@ -194,7 +197,7 @@
             mt-1
           "
         >
-          不重要不紧急
+          不重要不紧急{{ taskStore.normalPriorityCount }}件
         </p>
       </div>
 
@@ -232,7 +235,7 @@
             mt-1
           "
         >
-          不重要但紧急
+          不重要但紧急{{ taskStore.lowPriorityCount }}件
         </p>
       </div>
 

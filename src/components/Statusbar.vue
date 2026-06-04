@@ -1,7 +1,3 @@
-<script setup name = "statusbar" lang="ts">
-
-</script>
-
 <!-- 待办事项状态栏 -->
 <template>
   <div
@@ -20,6 +16,39 @@
       <!-- 表单区域 -->
       <div class="md:col-span-3 space-y-4">
 
+        <!-- 任务名称 -->
+        <div class="flex items-center gap-3">
+            <label class="
+                basis-20
+                shrink-0
+                text-right
+                text-gray-700
+                font-medium
+                text-sm
+            ">任务名称</label>
+            <input
+            v-model="title"
+            type="text"
+            placeholder="请输入待办事项标题"
+            class="
+              flex-1
+              rounded-lg
+              border
+              border-gray-300
+              bg-white
+              px-4
+              py-2
+              text-sm
+              text-gray-700
+              shadow-sm
+              focus:border-indigo-500
+              focus:outline-none
+              focus:ring-2
+              focus:ring-indigo-100
+            "
+          />
+        </div>
+
         <!-- 开始日期 -->
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 items-center">
           <div class="flex items-center gap-3">
@@ -37,6 +66,7 @@
             </label>
 
             <input
+            v-model="startDate"
               type="date"
               class="
                 w-full
@@ -87,6 +117,7 @@
             </label>
 
             <input
+              v-model="endDate"
               type="date"
               class="
                 w-full
@@ -106,13 +137,14 @@
               "
             />
           </div>
-
+<!-- 状态选择 -->
           <div class="flex items-center gap-3">
             <label class="flex items-center gap-2 cursor-pointer">
               <input
                 type="radio"
                 name="status"
                 value="completed"
+                v-model="status"
                 class="
                   h-4
                   w-4
@@ -160,6 +192,7 @@
 
             <div class="relative flex-1">
               <select
+              v-model="priority"
                 class="
                   block
                   w-full
@@ -180,10 +213,9 @@
                   focus:ring-indigo-100
                 "
               >
-                <option>重要且紧急</option>
-                <option>重要不紧急</option>
-                <option>紧急不重要</option>
-                <option>普通待办</option>
+                <option v-for="prioritie in priorities" :key="prioritie.id" :value="prioritie.value">
+                  {{prioritie.label}}
+                </option>
               </select>
 
               <div
@@ -206,6 +238,7 @@
           <div class="flex items-center gap-3">
             <label class="flex items-center gap-2 cursor-pointer">
               <input
+              v-model="status"
                 type="radio"
                 name="status"
                 value="pending"
@@ -255,6 +288,7 @@
           </label>
 
           <input
+          v-model="content"
             type="text"
             placeholder="请输入具体待办事项内容..."
             class="
@@ -290,6 +324,7 @@
         "
       >
         <button
+        @click="handleAdd"
           type="button"
           class="
             flex-1
@@ -356,3 +391,45 @@
     </div>
   </div>
 </template>
+
+<script setup name = "statusbar" lang="ts">
+import { ref } from 'vue'
+import { useTaskStore } from '../stores/taskStore'
+
+const taskStore = useTaskStore()
+
+const title = ref('')
+const startDate = ref('')
+const endDate = ref('')
+const content = ref('')
+const status = ref<'待完成' | '已完成'>('待完成')
+const priority = ref('normal')
+
+const priorities = [
+  { id: 1, label: '重要且紧急', value: 'high' },
+  { id: 2, label: '重要不紧急', value: 'medium' },
+  { id: 3, label: '紧急不重要', value: 'low' },
+  { id: 4, label: '普通待办', value: 'normal' }
+]
+
+
+const handleAdd = () => {
+  taskStore.addTodo({
+    title: title.value,
+    startDate: startDate.value,
+    endDate: endDate.value,
+    content: content.value,
+    priority: priority.value,
+    status: status.value
+  })
+
+  // 添加后清空表单
+  title.value = ''
+  startDate.value = ''
+  endDate.value = ''
+  content.value = ''
+  priority.value = 'normal'
+  status.value = '待完成'
+}
+
+</script>
