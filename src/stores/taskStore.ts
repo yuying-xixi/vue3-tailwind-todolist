@@ -6,6 +6,14 @@ import type { TodoItem } from '../types/task'
 export const useTaskStore = defineStore('task-store', () => {
   const todoList = ref<TodoItem[]>([])
 
+  const showtodoItemId = ref<number | null>(null)
+
+  const showtodoItem = computed(() => {
+  return todoList.value.find(
+    item => item.id === showtodoItemId.value
+  )
+})
+
   const todoCount = computed(() => {
   return todoList.value.length
 })
@@ -34,6 +42,22 @@ export const useTaskStore = defineStore('task-store', () => {
     return todoList.value.filter(todo => todo.priority === 'medium').length
   })
 
+  const highPriorityTasks = computed(() => {
+    return todoList.value.filter(todo => todo.priority === 'high')
+  })
+
+  const normalPriorityTasks = computed(() => {
+    return todoList.value.filter(todo => todo.priority === 'normal')
+  })
+
+  const lowPriorityTasks = computed(() => {
+    return todoList.value.filter(todo => todo.priority === 'low')
+  })
+
+  const mediumPriorityTasks = computed(() => {
+    return todoList.value.filter(todo => todo.priority === 'medium')
+  })
+
   const addTodo = (task: Omit<TodoItem, 'id'>) => {
   todoList.value.push({
     id: Date.now(),
@@ -53,6 +77,8 @@ export const useTaskStore = defineStore('task-store', () => {
 
   return {
     todoList,
+    showtodoItemId,
+    showtodoItem,
     todoCount,
     completedCount,
     pendingCount,
@@ -60,6 +86,10 @@ export const useTaskStore = defineStore('task-store', () => {
     normalPriorityCount,
     lowPriorityCount,
     mediumPriorityCount,
+    highPriorityTasks,
+    normalPriorityTasks,
+    lowPriorityTasks,
+    mediumPriorityTasks,
     addTodo,
     removeTodo,
     updateTodo

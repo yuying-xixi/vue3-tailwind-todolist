@@ -5,6 +5,6 @@ export interface TodoItem {
   startDate: string
   endDate: string
   priority: string
-  status: string
+  status: '已完成' | '待完成'
   content: string
 }

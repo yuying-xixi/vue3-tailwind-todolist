@@ -3,6 +3,7 @@ import { useTaskStore } from '@/stores/taskStore'
 
 const taskStore = useTaskStore()
 
+
 </script>
 
 <template>
@@ -121,8 +122,33 @@ const taskStore = useTaskStore()
             mt-1
           "
         >
-          重要但不紧急{{ taskStore.mediumPriorityCount }}
+          重要但不紧急{{ taskStore.mediumPriorityCount }}件
         </p>
+        <select v-model.number="taskStore.showtodoItemId" class="
+    mt-2
+    w-full
+    rounded-xl
+    border border-slate-200
+    bg-white
+    px-3 py-2
+    text-sm text-slate-700
+    shadow-sm
+    transition-all duration-200
+    hover:border-blue-400
+    focus:border-blue-500
+    focus:outline-none
+    focus:ring-2 focus:ring-blue-200
+  ">
+          <option :value=null>-- 请选择任务 --</option>
+          <option
+            v-for="task in taskStore.mediumPriorityTasks"
+            :key="task.id"
+            :value="task.id"
+          >
+            {{ task.title }}
+          </option>
+        </select>
+
       </div>
 
       <!-- Q1 -->
@@ -161,6 +187,32 @@ const taskStore = useTaskStore()
         >
           重要且紧急{{ taskStore.highPriorityCount }}件
         </p>
+        <select
+        v-model.number="taskStore.showtodoItemId" class="
+    mt-2
+    w-full
+    rounded-xl
+    border border-slate-200
+    bg-white
+    px-3 py-2
+    text-sm text-slate-700
+    shadow-sm
+    transition-all duration-200
+    hover:border-blue-400
+    focus:border-blue-500
+    focus:outline-none
+    focus:ring-2 focus:ring-blue-200
+  "
+        >
+          <option :value=null>-- 请选择任务 --</option>
+          <option
+            v-for="task in taskStore.highPriorityTasks"
+            :key="task.id"
+            :value="task.id"
+          >
+            {{ task.title }}
+          </option>
+        </select>
       </div>
 
       <!-- Q4 -->
@@ -199,6 +251,32 @@ const taskStore = useTaskStore()
         >
           不重要不紧急{{ taskStore.normalPriorityCount }}件
         </p>
+        <select
+        v-model.number="taskStore.showtodoItemId" class="
+    mt-2
+    w-full
+    rounded-xl
+    border border-slate-200
+    bg-white
+    px-3 py-2
+    text-sm text-slate-700
+    shadow-sm
+    transition-all duration-200
+    hover:border-blue-400
+    focus:border-blue-500
+    focus:outline-none
+    focus:ring-2 focus:ring-blue-200
+  "
+        >
+          <option :value=null>-- 请选择任务 --</option>
+          <option
+            v-for="task in taskStore.normalPriorityTasks"
+            :key="task.id"
+            :value="task.id"
+          >
+            {{ task.title }}
+          </option>
+        </select>
       </div>
 
       <!-- Q3 -->
@@ -237,6 +315,32 @@ const taskStore = useTaskStore()
         >
           不重要但紧急{{ taskStore.lowPriorityCount }}件
         </p>
+        <select
+        v-model.number="taskStore.showtodoItemId" class="
+    mt-2
+    w-full
+    rounded-xl
+    border border-slate-200
+    bg-white
+    px-3 py-2
+    text-sm text-slate-700
+    shadow-sm
+    transition-all duration-200
+    hover:border-blue-400
+    focus:border-blue-500
+    focus:outline-none
+    focus:ring-2 focus:ring-blue-200
+  "
+        >
+          <option :value=null>-- 请选择任务 --</option>
+          <option
+            v-for="task in taskStore.lowPriorityTasks"
+            :key="task.id"
+            :value="task.id"
+          >
+            {{ task.title }}
+          </option>
+        </select>
       </div>
 
       <!-- 十字线 -->

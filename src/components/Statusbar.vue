@@ -346,6 +346,7 @@
         </button>
 
         <button
+          @click="taskStore.showtodoItemId !== null && handleDelete(taskStore.showtodoItemId)"
           type="button"
           class="
             flex-1
@@ -367,6 +368,7 @@
         </button>
 
         <button
+          @click="handleEdit"
           type="button"
           class="
             flex-1
@@ -393,7 +395,7 @@
 </template>
 
 <script setup name = "statusbar" lang="ts">
-import { ref } from 'vue'
+import { ref, watch } from 'vue' 
 import { useTaskStore } from '../stores/taskStore'
 
 const taskStore = useTaskStore()
@@ -431,5 +433,49 @@ const handleAdd = () => {
   priority.value = 'normal'
   status.value = '待完成'
 }
+
+const handleDelete = (id: number) => {
+  // 删除逻辑
+  taskStore.removeTodo(id)
+
+  // 删除后清空表单
+  title.value = ''
+  startDate.value = ''
+  endDate.value = ''
+  content.value = ''
+  priority.value = 'normal'
+  status.value = '待完成'
+}
+
+const handleEdit = () => {
+  if (taskStore.showtodoItemId === null) {
+    return
+  }
+
+  taskStore.updateTodo({
+    id: taskStore.showtodoItemId,
+    title: title.value,
+    startDate: startDate.value,
+    endDate: endDate.value,
+    content: content.value,
+    priority: priority.value,
+    status: status.value
+  })
+}
+
+watch(
+  () => taskStore.showtodoItem,
+  (task) => {
+    if (!task) return
+
+    title.value = task.title
+    startDate.value = task.startDate
+    endDate.value = task.endDate
+    content.value = task.content
+    priority.value = task.priority
+    status.value = task.status
+  },
+  { immediate: true }
+)
 
 </script>
