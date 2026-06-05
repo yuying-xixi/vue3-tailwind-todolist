@@ -2,27 +2,33 @@
 <template>
     <div class="flex flex-col min-h-screen bg-yellow-200">
         <div class="flex flex-row">
-            <div class="flex flex-col p-3 gap-6 w-80">
-                <div class="bg-red-400 w-full h-80">
+            <div class="flex flex-col p-3 gap-6 w-100">
+                <div class="transition
+duration-300
+hover:scale-105 w-full h-80">
                     <Calender />
                 </div>
-                <div class="bg-blue-400 w-full h-60">
+                <div class="transition
+duration-300
+hover:scale-105 w-full h-60">
                     <Clock />
                 </div>
-                <div class="bg-green-400 w-full h-40">
+                <div class="transition
+duration-300
+hover:scale-105 w-full h-40">
                     <Music />
                 </div>
             </div>
 
             <div class="p-3 flex-1">
-                <div class="bg-gray-400 rounded-lg w-full h-146">
+                <div class="rounded-lg w-full h-192">
                     <Todolist />
                 </div>
             </div>
         </div>
 
         <div class="p-3">
-            <div class="bg-orange-400 opacity-70">
+            <div class="opacity-70">
                 <Statusbar />
             </div>
         </div>

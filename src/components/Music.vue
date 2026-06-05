@@ -7,38 +7,81 @@ interface Song {
   title: string;
   artist: string;
   cover: string;
+  url: string;
 }
 
 // 模拟播放列表
 const playlist: Song[] = [
-  { id: 1, title: "午后咖啡", artist: "路人甲", cover: "https://picsum.photos/200?random=1" },
-  { id: 2, title: "深夜电台", artist: "某艺人", cover: "https://picsum.photos/200?random=2" },
-  { id: 3, title: "城市霓虹", artist: "乐队组合", cover: "https://picsum.photos/200?random=3" },
-];
+  {
+    id: 1,
+    title: "午后咖啡",
+    artist: "路人甲",
+    cover: "https://picsum.photos/200?random=1",
+    url: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3"
+  },
+  {
+    id: 2,
+    title: "深夜电台",
+    artist: "某艺人",
+    cover: "https://picsum.photos/200?random=2",
+    url: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3"
+  },
+  {
+    id: 3,
+    title: "城市霓虹",
+    artist: "乐队组合",
+    cover: "https://picsum.photos/200?random=3",
+    url: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3"
+  }
+]
 
 // 状态管理
 const currentIndex = ref(0);   // 当前播放第几首
 const isPlaying = ref(false);  // 是否正在播放
+const audio = new Audio(); // 创建一个Audio对象
+
 
 // 计算属性：获取当前正在播放的歌曲对象
 const currentSong = computed(() => playlist[currentIndex.value]);
 
+audio.src = currentSong.value.url
+
 // 控制逻辑
-const togglePlay = () => {
-  isPlaying.value = !isPlaying.value;
-};
+const togglePlay = async () => {
+  const song = currentSong.value
+
+  audio.src = song.url
+
+  if (isPlaying.value) {
+    audio.pause()
+    isPlaying.value = false
+  } else {
+    await audio.play()
+    isPlaying.value = true
+  }
+}
 
 // 下一首歌曲
-const nextSong = () => {
-  currentIndex.value = (currentIndex.value + 1) % playlist.length;
-  isPlaying.value = true; // 切换时自动开始播放
-};
+const nextSong = async () => {
+  currentIndex.value = (currentIndex.value + 1) % playlist.length
+
+  audio.src = currentSong.value.url
+  await audio.play()
+
+  isPlaying.value = true
+}
 
 // 上一首歌曲
-const prevSong = () => {
-  currentIndex.value = (currentIndex.value - 1 + playlist.length) % playlist.length;
-  isPlaying.value = true;
-};
+const prevSong = async () => {
+  currentIndex.value =
+    (currentIndex.value - 1 + playlist.length) % playlist.length
+
+  audio.src = currentSong.value.url
+  await audio.play()
+
+  isPlaying.value = true
+}
+
 </script>
 
 <template>

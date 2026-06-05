@@ -1,14 +1,18 @@
-<script setup name = "statusbar" lang="ts">
+<script setup name="statusbar" lang="ts">
 import { useTaskStore } from '@/stores/taskStore'
 
 const taskStore = useTaskStore()
 
+const handleSelectChange = (e: Event) => {
+  const value = (e.target as HTMLSelectElement).value
+
+  taskStore.showtodoItemId = value ? Number(value) : null
+}
 
 </script>
 
 <template>
-  <div
-    class="
+  <div class="
       relative
       w-full
       h-full
@@ -17,11 +21,9 @@ const taskStore = useTaskStore()
       shadow-sm
       p-4
       overflow-hidden
-    "
-  >
+    ">
     <!-- 坐标轴标题 -->
-    <div
-      class="
+    <div class="
         absolute
         top-1
         left-1/2
@@ -31,25 +33,21 @@ const taskStore = useTaskStore()
         flex-col
         items-center
         pointer-events-none
-      "
-    >
-      <span
-        class="
+      ">
+      <span class="
           text-xs
           font-bold
           text-gray-700
           bg-white
           px-2
           rounded-full
-        "
-      >
+        ">
         重要性
       </span>
       <span class="text-gray-400 text-xs">▲</span>
     </div>
 
-    <div
-      class="
+    <div class="
         absolute
         right-1
         top-1/2
@@ -58,18 +56,15 @@ const taskStore = useTaskStore()
         flex
         items-center
         pointer-events-none
-      "
-    >
-      <span
-        class="
+      ">
+      <span class="
           text-xs
           font-bold
           text-gray-700
           bg-white
           px-2
           rounded-full
-        "
-      >
+        ">
         紧迫性
       </span>
 
@@ -77,8 +72,7 @@ const taskStore = useTaskStore()
     </div>
 
     <!-- 四象限 -->
-    <div
-      class="
+    <div class="
         relative
         w-full
         h-full
@@ -86,11 +80,9 @@ const taskStore = useTaskStore()
         grid-cols-2
         grid-rows-2
         gap-2
-      "
-    >
+      ">
       <!-- Q2 -->
-      <div
-        class="
+      <div class="
           bg-sky-100
           border
           border-sky-200
@@ -101,30 +93,29 @@ const taskStore = useTaskStore()
           justify-center
           text-center
           p-2
-        "
-      >
-        <h3
-          class="
+          transition
+duration-300
+hover:scale-105
+        ">
+        <h3 class="
             text-sm
             md:text-lg
             font-bold
             text-sky-900
-          "
-        >
+          ">
           规划推进
         </h3>
 
-        <p
-          class="
+        <p class="
             text-[10px]
             md:text-xs
             text-sky-700/70
             mt-1
-          "
-        >
-          重要但不紧急{{ taskStore.mediumPriorityCount }}件
+          ">
+          重要但不紧急
         </p>
-        <select v-model.number="taskStore.showtodoItemId" class="
+        <span class="font-bold">{{ taskStore.mediumPriorityCount }}件</span>
+        <select @change="handleSelectChange" class="
     mt-2
     w-full
     rounded-xl
@@ -140,11 +131,7 @@ const taskStore = useTaskStore()
     focus:ring-2 focus:ring-blue-200
   ">
           <option :value=null>-- 请选择任务 --</option>
-          <option
-            v-for="task in taskStore.mediumPriorityTasks"
-            :key="task.id"
-            :value="task.id"
-          >
+          <option v-for="task in taskStore.mediumPriorityTasks" :key="task.id" :value="task.id">
             {{ task.title }}
           </option>
         </select>
@@ -152,8 +139,7 @@ const taskStore = useTaskStore()
       </div>
 
       <!-- Q1 -->
-      <div
-        class="
+      <div class="
           bg-amber-100
           border
           border-amber-200
@@ -164,31 +150,29 @@ const taskStore = useTaskStore()
           justify-center
           text-center
           p-2
-        "
-      >
-        <h3
-          class="
+          transition
+duration-300
+hover:scale-105
+        ">
+        <h3 class="
             text-sm
             md:text-lg
             font-bold
             text-amber-900
-          "
-        >
+          ">
           紧急必做
         </h3>
 
-        <p
-          class="
+        <p class="
             text-[10px]
             md:text-xs
             text-amber-700/70
             mt-1
-          "
-        >
-          重要且紧急{{ taskStore.highPriorityCount }}件
+          ">
+          重要且紧急
         </p>
-        <select
-        v-model.number="taskStore.showtodoItemId" class="
+        <span class="font-bold">{{ taskStore.highPriorityCount }}件</span>
+        <select @change="handleSelectChange" class="
     mt-2
     w-full
     rounded-xl
@@ -202,22 +186,16 @@ const taskStore = useTaskStore()
     focus:border-blue-500
     focus:outline-none
     focus:ring-2 focus:ring-blue-200
-  "
-        >
+  ">
           <option :value=null>-- 请选择任务 --</option>
-          <option
-            v-for="task in taskStore.highPriorityTasks"
-            :key="task.id"
-            :value="task.id"
-          >
+          <option v-for="task in taskStore.highPriorityTasks" :key="task.id" :value="task.id">
             {{ task.title }}
           </option>
         </select>
       </div>
 
       <!-- Q4 -->
-      <div
-        class="
+      <div class="
           bg-emerald-100
           border
           border-emerald-200
@@ -228,31 +206,29 @@ const taskStore = useTaskStore()
           justify-center
           text-center
           p-2
-        "
-      >
-        <h3
-          class="
+          transition
+duration-300
+hover:scale-105
+        ">
+        <h3 class="
             text-sm
             md:text-lg
             font-bold
             text-emerald-900
-          "
-        >
+          ">
           选择完成
         </h3>
 
-        <p
-          class="
+        <p class="
             text-[10px]
             md:text-xs
             text-emerald-700/70
             mt-1
-          "
-        >
-          不重要不紧急{{ taskStore.normalPriorityCount }}件
+          ">
+          不重要不紧急
         </p>
-        <select
-        v-model.number="taskStore.showtodoItemId" class="
+        <span class="font-bold">{{ taskStore.normalPriorityCount }}件</span>
+        <select @change="handleSelectChange" class="
     mt-2
     w-full
     rounded-xl
@@ -266,22 +242,16 @@ const taskStore = useTaskStore()
     focus:border-blue-500
     focus:outline-none
     focus:ring-2 focus:ring-blue-200
-  "
-        >
+  ">
           <option :value=null>-- 请选择任务 --</option>
-          <option
-            v-for="task in taskStore.normalPriorityTasks"
-            :key="task.id"
-            :value="task.id"
-          >
+          <option v-for="task in taskStore.normalPriorityTasks" :key="task.id" :value="task.id">
             {{ task.title }}
           </option>
         </select>
       </div>
 
       <!-- Q3 -->
-      <div
-        class="
+      <div class="
           bg-rose-100
           border
           border-rose-200
@@ -292,31 +262,29 @@ const taskStore = useTaskStore()
           justify-center
           text-center
           p-2
-        "
-      >
-        <h3
-          class="
+          transition
+duration-300
+hover:scale-105
+        ">
+        <h3 class="
             text-sm
             md:text-lg
             font-bold
             text-rose-900
-          "
-        >
+          ">
           快速处理
         </h3>
 
-        <p
-          class="
+        <p class="
             text-[10px]
             md:text-xs
             text-rose-700/70
             mt-1
-          "
-        >
-          不重要但紧急{{ taskStore.lowPriorityCount }}件
+          ">
+          不重要但紧急
         </p>
-        <select
-        v-model.number="taskStore.showtodoItemId" class="
+        <span class="font-bold">{{ taskStore.lowPriorityCount }}件</span>
+        <select @change="handleSelectChange" class="
     mt-2
     w-full
     rounded-xl
@@ -330,22 +298,16 @@ const taskStore = useTaskStore()
     focus:border-blue-500
     focus:outline-none
     focus:ring-2 focus:ring-blue-200
-  "
-        >
+  ">
           <option :value=null>-- 请选择任务 --</option>
-          <option
-            v-for="task in taskStore.lowPriorityTasks"
-            :key="task.id"
-            :value="task.id"
-          >
+          <option v-for="task in taskStore.lowPriorityTasks" :key="task.id" :value="task.id">
             {{ task.title }}
           </option>
         </select>
       </div>
 
       <!-- 十字线 -->
-      <div
-        class="
+      <div class="
           absolute
           left-1/2
           top-0
@@ -355,11 +317,9 @@ const taskStore = useTaskStore()
           border-gray-300
           -translate-x-1/2
           pointer-events-none
-        "
-      />
+        " />
 
-      <div
-        class="
+      <div class="
           absolute
           top-1/2
           left-0
@@ -369,8 +329,7 @@ const taskStore = useTaskStore()
           border-gray-300
           -translate-y-1/2
           pointer-events-none
-        "
-      />
+        " />
     </div>
   </div>
 </template>
